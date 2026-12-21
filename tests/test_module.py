@@ -382,8 +382,7 @@ class AccountReconcileTestCase(CompanyTestMixin, ModuleTestCase):
                     ])
         self.assertEqual(len(to_reconcile), 7)
         # Reconcile with no dates should affect all periods.
-        session_id, _, _ = MoveReconcile.create()
-        move_reconcile = MoveReconcile(session_id)
+        move_reconcile = MoveReconcile()
         move_reconcile.start.company = company
         move_reconcile.start.max_lines = '2'
         move_reconcile.start.max_days = 365
@@ -402,8 +401,7 @@ class AccountReconcileTestCase(CompanyTestMixin, ModuleTestCase):
         self.assertEqual(len(data['res_id']), 4)
         self.assertEqual(len(to_reconcile), 3)
         # Reconcile with two moves affect all periods.
-        session_id, _, _ = MoveReconcile.create()
-        move_reconcile = MoveReconcile(session_id)
+        move_reconcile = MoveReconcile()
         move_reconcile.start.company = company
         move_reconcile.start.max_lines = '3'
         move_reconcile.start.max_days = 365
@@ -441,8 +439,7 @@ class AccountReconcileTestCase(CompanyTestMixin, ModuleTestCase):
                     ])
         self.assertEqual(len(to_reconcile), 7)
         # Reconcile last period should not change anything.
-        session_id, _, _ = MoveReconcile.create()
-        move_reconcile = MoveReconcile(session_id)
+        move_reconcile = MoveReconcile()
         move_reconcile.start.company = company
         move_reconcile.start.max_lines = '2'
         move_reconcile.start.max_days = 365
@@ -466,8 +463,7 @@ class AccountReconcileTestCase(CompanyTestMixin, ModuleTestCase):
                 ('closed', '!=', True),
                 ])
         receivable_ids = [r.id for r in receivables]
-        session_id, _, _ = MoveReconcile.create()
-        move_reconcile = MoveReconcile(session_id)
+        move_reconcile = MoveReconcile()
         move_reconcile.start.company = company
         move_reconcile.start.max_lines = '2'
         move_reconcile.start.max_days = 365
@@ -491,8 +487,7 @@ class AccountReconcileTestCase(CompanyTestMixin, ModuleTestCase):
         suppliers = Party.search([
                 ('name', '=', 'supplier1'),
                 ])
-        session_id, _, _ = MoveReconcile.create()
-        move_reconcile = MoveReconcile(session_id)
+        move_reconcile = MoveReconcile()
         move_reconcile.start.company = company
         move_reconcile.start.max_lines = '2'
         move_reconcile.start.max_days = 365
@@ -529,8 +524,7 @@ class AccountReconcileTestCase(CompanyTestMixin, ModuleTestCase):
                     ])
         self.assertEqual(len(to_reconcile), 8)
         # Reconcile with two moves should not reconcile anyting
-        session_id, _, _ = MoveReconcile.create()
-        move_reconcile = MoveReconcile(session_id)
+        move_reconcile = MoveReconcile()
         move_reconcile.start.company = company
         move_reconcile.start.max_lines = '2'
         move_reconcile.start.max_days = 365
@@ -549,8 +543,7 @@ class AccountReconcileTestCase(CompanyTestMixin, ModuleTestCase):
         self.assertEqual(len(data['res_id']), 0)
         self.assertEqual(len(to_reconcile), 8)
         # Reconcile with three moves should reconcile first move
-        session_id, _, _ = MoveReconcile.create()
-        move_reconcile = MoveReconcile(session_id)
+        move_reconcile = MoveReconcile()
         move_reconcile.start.company = company
         move_reconcile.start.max_lines = '3'
         move_reconcile.start.max_days = 365
@@ -569,8 +562,7 @@ class AccountReconcileTestCase(CompanyTestMixin, ModuleTestCase):
         self.assertEqual(len(data['res_id']), 3)
         self.assertEqual(len(to_reconcile), 5)
         # Reconcile with four moves should not reconcile anything
-        session_id, _, _ = MoveReconcile.create()
-        move_reconcile = MoveReconcile(session_id)
+        move_reconcile = MoveReconcile()
         move_reconcile.start.company = company
         move_reconcile.start.max_lines = '4'
         move_reconcile.start.max_days = 365
@@ -589,8 +581,7 @@ class AccountReconcileTestCase(CompanyTestMixin, ModuleTestCase):
         self.assertEqual(len(data['res_id']), 0)
         self.assertEqual(len(to_reconcile), 5)
         # Reconcile with five moves should reconcile second moves
-        session_id, _, _ = MoveReconcile.create()
-        move_reconcile = MoveReconcile(session_id)
+        move_reconcile = MoveReconcile()
         move_reconcile.start.company = company
         move_reconcile.start.max_lines = '5'
         move_reconcile.start.max_days = 365
@@ -624,8 +615,7 @@ class AccountReconcileTestCase(CompanyTestMixin, ModuleTestCase):
                     ])
         self.assertEqual(len(to_reconcile), 15)
         # This should reconcile all moves
-        session_id, _, _ = MoveReconcile.create()
-        move_reconcile = MoveReconcile(session_id)
+        move_reconcile = MoveReconcile()
         move_reconcile.start.company = company
         move_reconcile.start.max_lines = '5'
         move_reconcile.start.max_days = 365
@@ -769,8 +759,7 @@ class AccountReconcileTestCase(CompanyTestMixin, ModuleTestCase):
                     ])
         self.assertEqual(len(to_reconcile), 6)
         # This should reconcile all moves
-        session_id, _, _ = MoveReconcile.create()
-        move_reconcile = MoveReconcile(session_id)
+        move_reconcile = MoveReconcile()
         move_reconcile.start.company = company
         move_reconcile.start.max_lines = '6'
         move_reconcile.start.max_days = 365
