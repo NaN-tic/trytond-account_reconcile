@@ -149,3 +149,11 @@ msgstr "Cancelar"
 msgctxt "wizard_button:account.move_reconcile,start,reconcile:"
 msgid "Ok"
 msgstr "Aceptar"
+
+msgctxt "model:account.move_reconcile.rule,string:"
+msgid "Account Move Reconcile Rule"
+msgstr "Regla de conciliación"
+
+msgctxt "model:account.move_reconcile.start,string:"
+msgid "Account Move Reconcile Start"
+msgstr "Conciliar movimientos"
